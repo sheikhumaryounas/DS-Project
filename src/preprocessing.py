@@ -12,8 +12,8 @@ import numpy as np
 import pandas as pd
 from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.compose import ColumnTransformer
-from sklearn.impute import SimpleImputer
-from sklearn.pipeline import Pipeline
+from sklearn.impute import MissingIndicator, SimpleImputer
+from sklearn.pipeline import FeatureUnion, Pipeline
 from sklearn.preprocessing import (FunctionTransformer, OneHotEncoder, RobustScaler,
                                    StandardScaler, TargetEncoder)
 
@@ -82,10 +82,17 @@ def build_preprocessor(df: pd.DataFrame, high_card_encoder: str = "target") -> C
     binary_pipe = Pipeline([
         ("impute", SimpleImputer(strategy="most_frequent", add_indicator=True)),
     ])
+    # Mode imputation + One-Hot Encoding, with the binary missingness flags kept
+    # *outside* the encoder (otherwise every flag would be one-hot encoded twice).
     low_card_pipe = Pipeline([
         ("to_obj", FunctionTransformer(_to_object, feature_names_out="one-to-one")),
-        ("impute", SimpleImputer(strategy="most_frequent", add_indicator=True)),
-        ("ohe", OneHotEncoder(handle_unknown="ignore", sparse_output=False)),
+        ("impute_encode_flag", FeatureUnion([
+            ("encoded", Pipeline([
+                ("impute", SimpleImputer(strategy="most_frequent")),
+                ("ohe", OneHotEncoder(handle_unknown="ignore", sparse_output=False)),
+            ])),
+            ("flags", MissingIndicator(features="missing-only", error_on_new=False)),
+        ], verbose_feature_names_out=False)),
     ])
     if high_card_encoder == "target":
         hc_encoder = TargetEncoder(target_type="binary", cv=5, shuffle=True,
