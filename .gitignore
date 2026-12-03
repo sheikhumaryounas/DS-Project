@@ -1,0 +1,18 @@
+# Raw data is never committed (download from GCR, see README)
+data/
+
+# Fitted model binaries are re-created by notebooks/04_modeling.ipynb
+models/
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+__MACOSX/
