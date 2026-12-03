@@ -1,0 +1,60 @@
+{
+  "received_shapes": {
+    "application_train.csv": [
+      307511,
+      122
+    ],
+    "application_test.csv": [
+      48744,
+      121
+    ]
+  },
+  "split_rows": {
+    "train": 215257,
+    "validation": 46127,
+    "test": 46127
+  },
+  "dropped_columns": [
+    "APARTMENTS_MEDI",
+    "APARTMENTS_MODE",
+    "BASEMENTAREA_MEDI",
+    "BASEMENTAREA_MODE",
+    "COMMONAREA_AVG",
+    "COMMONAREA_MEDI",
+    "COMMONAREA_MODE",
+    "ELEVATORS_MEDI",
+    "ELEVATORS_MODE",
+    "ENTRANCES_MEDI",
+    "ENTRANCES_MODE",
+    "FLOORSMAX_MEDI",
+    "FLOORSMAX_MODE",
+    "FLOORSMIN_AVG",
+    "FLOORSMIN_MEDI",
+    "FLOORSMIN_MODE",
+    "FONDKAPREMONT_MODE",
+    "LANDAREA_MEDI",
+    "LANDAREA_MODE",
+    "LIVINGAPARTMENTS_AVG",
+    "LIVINGAPARTMENTS_MEDI",
+    "LIVINGAPARTMENTS_MODE",
+    "LIVINGAREA_MEDI",
+    "LIVINGAREA_MODE",
+    "NONLIVINGAPARTMENTS_AVG",
+    "NONLIVINGAPARTMENTS_MEDI",
+    "NONLIVINGAPARTMENTS_MODE",
+    "NONLIVINGAREA_MEDI",
+    "NONLIVINGAREA_MODE",
+    "OWN_CAR_AGE",
+    "YEARS_BEGINEXPLUATATION_MEDI",
+    "YEARS_BEGINEXPLUATATION_MODE",
+    "YEARS_BUILD_AVG",
+    "YEARS_BUILD_MEDI",
+    "YEARS_BUILD_MODE"
+  ],
+  "days_employed_sentinel_rows": 55374,
+  "gender_xna_rows": 4,
+  "clean_shape_train": [
+    215257,
+    88
+  ]
+}
