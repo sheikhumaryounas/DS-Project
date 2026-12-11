@@ -115,4 +115,4 @@ Upload any `.ipynb` file in the sidebar, or pick one of the project notebooks fr
 ## Report & slides
 
 * Consolidated report: [`reports/Home_Credit_Default_Risk_Report.pdf`](reports/Home_Credit_Default_Risk_Report.pdf)
-* Viva slides: [`slides/Home_Credit_Default_Risk_Slides.pdf`](slides/Home_Credit_Default_Risk_Slides.pdf)
+* slides: [`slides/Home_Credit_Default_Risk_Slides.pdf`](slides/Home_Credit_Default_Risk_Slides.pdf)
